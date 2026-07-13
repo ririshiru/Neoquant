@@ -141,10 +141,14 @@ app.use((err, _req, res, _next) => {
 });
 
 // ── Start ─────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`\n[IDBI Wealth Advisor] Server started`);
-  console.log(`  Port:    ${PORT}`);
-  console.log(`  CORS:    ${ALLOWED_ORIGIN}`);
-  console.log(`  AI mode: ${process.env.OPENAI_API_KEY ? 'OpenAI (live)' : 'Mock local'}`);
-  console.log(`  Health:  http://localhost:${PORT}/health\n`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n[IDBI Wealth Advisor] Server started`);
+    console.log(`  Port:    ${PORT}`);
+    console.log(`  CORS:    ${ALLOWED_ORIGIN}`);
+    console.log(`  AI mode: ${process.env.OPENAI_API_KEY ? 'OpenAI (live)' : 'Mock local'}`);
+    console.log(`  Health:  http://localhost:${PORT}/health\n`);
+  });
+}
+
+module.exports = app;
