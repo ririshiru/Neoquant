@@ -1,50 +1,16 @@
-# NeoQuant — IDBI AI Wealth Advisor
+# React + Vite
 
-An AI-powered wealth advisory platform for IDBI Bank, featuring ARIA — a conversational AI advisor with voice capabilities and multilingual support.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Tech Stack
-- **Frontend**: React + Vite
-- **Backend**: Node.js + Express
-- **AI**: Mock LLM (designed for AWS Bedrock Claude 3.5 Sonnet in production)
-- **Voice**: Web Speech API (STT + TTS) — 9 Indian languages
-- **Security**: JWT Auth, CORS, Rate Limiting, Helmet, Input Validation
+Currently, two official plugins are available:
 
-## Features
-- ARIA AI Avatar — photorealistic video-call style interface
-- Multilingual voice input: English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam
-- Portfolio tracking and analysis
-- SIP management and recommendations
-- SEBI-compliant financial advice
-- Tax planning insights
-- Relationship Manager escalation
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Architecture
-```
-├── frontend/          # React + Vite app
-│   ├── src/
-│   │   ├── screens/   # Login, Portfolio, Chat
-│   │   ├── components/# Avatar, shared components
-│   │   └── index.css  # Design system tokens
-├── backend/           # Node.js Express API
-│   ├── routes/        # Auth, Chat, Portfolio
-│   ├── services/      # LLM service, mock data
-│   ├── middleware/    # JWT, rate limiting, validators
-│   └── data/          # Mock portfolio data
-```
+## React Compiler
 
-## Security
-- JWT authentication on all protected routes
-- CORS restricted to frontend origin
-- Rate limiting: 100 req/15min general, 20 req/15min for chat
-- Input validation and sanitization
-- XSS-safe markdown rendering
-- Helmet security headers
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Production Note
-This prototype uses mock LLM responses. Production version is designed for:
-- AWS Bedrock (Claude 3.5 Sonnet) — aligned with IDBI's AWS knowledge partner
-- Google DeepMind Live Avatar API for real-time avatar animation
-- PostgreSQL for persistent conversation memory
+## Expanding the Oxlint configuration
 
-## Team
-Built for IDBI Bank Hackathon 2026
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
